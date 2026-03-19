@@ -1,0 +1,109 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🔥 Navbar */
+.navbar {
+  position: fixed; /* sticky + always on top */
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 60px;
+
+  background: rgba(0, 10, 1000, 0.4); /* 🔥 transparent */
+  backdrop-filter: blur(10px); /* glass effect */
+  color: white;
+}
+
+/* 🔹 Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.logo h2 {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* 🔹 Nav Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  list-style: none;
+}
+
+.nav-links li {
+  cursor: pointer;
+
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.nav-links li:hover {
+  color: #00d4ff;
+}
+
+/* 🔹 Login Button */
+.login-btn {
+  background: #00d4ff;
+  color: black;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* 🔥 Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 30px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links li {
+    font-size: 14px;
+  }
+
+  .login-btn {
+    padding: 6px 12px;
+  }
+}
+
+/* 🔥 Mobile View */
+@media (max-width: 500px) {
+  .nav-links {
+    display: none; /* hide menu (can add hamburger later) */
+  }
+
+  .logo h2 {
+    font-size: 18px;
+  }
+}
