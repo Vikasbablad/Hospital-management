@@ -1,40 +1,46 @@
-import React from "react";
-import NavBar from "../../components/navbar/NavBar";
-import Footer from "../../components/footer/Footer";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Login.css";
-import { Link } from "react-router-dom";
+
 const Login = () => {
   const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    if (username && password) {
+      navigate("/patient"); // go to dashboard
+    } else {
+      alert("Please enter username and password");
+    }
+  };
+
   return (
-    <>
-      <div className="login-container">
-        <div className="login-box">
-          <h2>Hospital Login</h2>
-          <form>
-            <input
-              type="text"
-              name="username"
-              id="username"
-              placeholder="Enter your email"
-              required
-            />{" "}
-            <br />
-            <input
-              type="password"
-              name="password"
-              id="password"
-              placeholder="Enter your password"
-              required
-            />{" "}
-            <br />
-            <button type="submit">Login </button>
-          </form>
-          <p>don't have an Account please register here?</p>
-          <button onClick={() => navigate("/register")}>Register</button>
-        </div>
+    <div className="login-container">
+      <div className="login-box">
+        <h2>Hospital Login</h2>
+        <form onSubmit={handleLogin}>
+          <input
+            type="text"
+            placeholder="Enter your email"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account?</p>
+        <button onClick={() => navigate("/register")}>Register</button>
       </div>
-    </>
+    </div>
   );
 };
 

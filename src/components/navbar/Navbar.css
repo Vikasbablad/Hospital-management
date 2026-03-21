@@ -1,12 +1,7 @@
 /* Reset */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 /* 🔥 Navbar */
-.navbar {
+.navbar1 {
   position: fixed; /* sticky + always on top */
   top: 0;
   width: 100%;

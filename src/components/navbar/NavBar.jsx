@@ -5,7 +5,7 @@ const NavBar = () => {
   const navigate = useNavigate();
   return (
     <div>
-      <nav className="navbar">
+      <nav className="navbar1">
         <h2>HMS</h2>
         <ul className="nav-links">
           <li
